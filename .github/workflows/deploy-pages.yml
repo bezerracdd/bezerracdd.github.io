@@ -1,0 +1,266 @@
+name: Validate and deploy Portfolio 2.0
+
+on:
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Validate and package the public site
+    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Validate allowlist, privacy paths, and symlinks
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          expected=(
+            .nojekyll
+            index.html
+            pt/index.html
+            robots.txt
+            sitemap.xml
+            assets/css/main.css
+            assets/js/main.js
+            assets/images/profile/diego-bezerra.jpg
+            assets/fonts/Inter-latin-v21.woff2
+            assets/fonts/Inter-OFL.txt
+            assets/fonts/JetBrainsMono-latin-v24.woff2
+            assets/fonts/JetBrainsMono-OFL.txt
+          )
+
+          symlink="$(find . -path './.git' -prune -o -type l -print -quit)"
+          if [[ -n "$symlink" ]]; then
+            echo "Unexpected symbolic link in checkout: $symlink" >&2
+            exit 1
+          fi
+
+          python3 - "${expected[@]}" <<'PY'
+          import re
+          import subprocess
+          import sys
+
+          allowlist = sys.argv[1:]
+          missing = [path for path in allowlist if not __import__('os').path.isfile(path)]
+          if missing:
+              raise SystemExit(f"Allowlisted files missing: {', '.join(missing)}")
+
+          private_path = re.compile(
+              r"(^|/)(assets/documents|assets/images/(badges|certifications))(/|$)"
+              r"|(^|/)\.env($|\.)"
+              r"|(^|/)(credentials?|secrets?)(/|$)"
+              r"|(^|/)(id_rsa|id_ed25519)$"
+              r"|\.(pdf|docx?|p12|pfx|pem|key|crt)(:Zone\.Identifier)?$",
+              re.IGNORECASE,
+          )
+          tracked = subprocess.check_output(["git", "ls-files", "-z"]).decode().split("\0")
+          forbidden = [path for path in tracked if path and private_path.search(path)]
+          if forbidden:
+              raise SystemExit("Private or sensitive tracked paths found: " + ", ".join(forbidden))
+          PY
+
+      - name: Build exact public artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -e _site ]]; then
+            echo "Unexpected pre-existing _site path; refusing to overwrite it" >&2
+            exit 1
+          fi
+          mkdir -p _site
+          files=(
+            .nojekyll
+            index.html
+            pt/index.html
+            robots.txt
+            sitemap.xml
+            assets/css/main.css
+            assets/js/main.js
+            assets/images/profile/diego-bezerra.jpg
+            assets/fonts/Inter-latin-v21.woff2
+            assets/fonts/Inter-OFL.txt
+            assets/fonts/JetBrainsMono-latin-v24.woff2
+            assets/fonts/JetBrainsMono-OFL.txt
+          )
+          for file in "${files[@]}"; do
+            mkdir -p "_site/$(dirname "$file")"
+            cp -- "$file" "_site/$file"
+          done
+
+          python3 - <<'PY'
+          from pathlib import Path
+
+          expected = {
+              ".nojekyll", "index.html", "pt/index.html", "robots.txt", "sitemap.xml",
+              "assets/css/main.css", "assets/js/main.js",
+              "assets/images/profile/diego-bezerra.jpg",
+              "assets/fonts/Inter-latin-v21.woff2", "assets/fonts/Inter-OFL.txt",
+              "assets/fonts/JetBrainsMono-latin-v24.woff2", "assets/fonts/JetBrainsMono-OFL.txt",
+          }
+          root = Path("_site")
+          actual = {p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file()}
+          links = [p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_symlink()]
+          if links:
+              raise SystemExit("Symlinks in artifact: " + ", ".join(links))
+          if actual != expected:
+              raise SystemExit(
+                  f"Artifact file set mismatch; missing={sorted(expected - actual)}, "
+                  f"unexpected={sorted(actual - expected)}"
+              )
+          print(f"Validated exactly {len(actual)} public files")
+          PY
+
+      - name: Validate HTML resources, language, sitemap, and structured data
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          import posixpath
+          import re
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import urlsplit
+          from xml.etree import ElementTree
+
+          site = Path("_site")
+          class PageParser(HTMLParser):
+              def __init__(self):
+                  super().__init__(convert_charrefs=True)
+                  self.ids, self.refs, self.jsonld = set(), [], []
+                  self.lang = None
+                  self.in_jsonld = False
+                  self.jsonld_buffer = []
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  if tag == "html":
+                      self.lang = attrs.get("lang")
+                  if attrs.get("id"):
+                      self.ids.add(attrs["id"])
+                  for key in ("href", "src"):
+                      if attrs.get(key):
+                          self.refs.append(attrs[key])
+                  if tag == "script" and attrs.get("type") == "application/ld+json":
+                      self.in_jsonld = True
+                      self.jsonld_buffer = []
+              def handle_endtag(self, tag):
+                  if tag == "script" and self.in_jsonld:
+                      self.jsonld.append("".join(self.jsonld_buffer))
+                      self.in_jsonld = False
+              def handle_data(self, data):
+                  if self.in_jsonld:
+                      self.jsonld_buffer.append(data)
+
+          pages = {"index.html": "en", "pt/index.html": "pt-BR"}
+          parsers = {}
+          for filename, expected_lang in pages.items():
+              parser = PageParser()
+              parser.feed((site / filename).read_text(encoding="utf-8"))
+              if parser.lang != expected_lang:
+                  raise SystemExit(f"{filename}: expected lang={expected_lang}, got {parser.lang}")
+              if not parser.jsonld:
+                  raise SystemExit(f"{filename}: JSON-LD missing")
+              for block in parser.jsonld:
+                  json.loads(block)
+              parsers[filename] = parser
+
+          for filename, parser in parsers.items():
+              base = posixpath.dirname(filename)
+              for ref in parser.refs:
+                  parsed = urlsplit(ref)
+                  if parsed.scheme or parsed.netloc or not parsed.path:
+                      if parsed.fragment and not parsed.path and parsed.fragment not in parser.ids:
+                          raise SystemExit(f"{filename}: missing fragment #{parsed.fragment}")
+                      continue
+                  target = (
+                      posixpath.normpath(parsed.path.lstrip("/") or "index.html")
+                      if parsed.path.startswith("/")
+                      else posixpath.normpath(posixpath.join(base, parsed.path))
+                  )
+                  if parsed.path.endswith("/") and target != "index.html":
+                      target = posixpath.join(target, "index.html")
+                  if not (site / target).is_file():
+                      raise SystemExit(f"{filename}: missing local resource {ref} -> {target}")
+                  if parsed.fragment and target in parsers and parsed.fragment not in parsers[target].ids:
+                      raise SystemExit(f"{filename}: missing fragment {ref}")
+
+          for stylesheet in (site / "assets/css/main.css",):
+              css = stylesheet.read_text(encoding="utf-8")
+              for ref in re.findall(r"url\((?:['\"])?([^'\")]+)(?:['\"])?\)", css):
+                  parsed = urlsplit(ref.strip())
+                  if parsed.scheme or parsed.netloc or not parsed.path:
+                      continue
+                  target = (
+                      posixpath.normpath(parsed.path.lstrip("/"))
+                      if parsed.path.startswith("/")
+                      else posixpath.normpath(posixpath.join("assets/css", parsed.path))
+                  )
+                  if not (site / target).is_file():
+                      raise SystemExit(f"{stylesheet}: missing local CSS resource {ref} -> {target}")
+
+          ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+          sitemap = ElementTree.parse(site / "sitemap.xml")
+          locations = [node.text for node in sitemap.findall("sm:url/sm:loc", ns)]
+          if set(locations) != {
+              "https://bezerracdd.github.io/", "https://bezerracdd.github.io/pt/"
+          } or len(locations) != 2:
+              raise SystemExit(f"Unexpected sitemap URLs: {locations}")
+          print("Validated EN/PT language, local HTML links, JSON-LD, and sitemap")
+          PY
+
+      - name: Check JavaScript syntax
+        run: node --check assets/js/main.js
+
+      - name: Check whitespace errors
+        shell: bash
+        env:
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
+            git diff --check "$PR_BASE_SHA...HEAD"
+          else
+            git diff --check "HEAD^...HEAD"
+          fi
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: _site
+          include-hidden-files: true
+          retention-days: 1
+
+  deploy:
+    name: Deploy to GitHub Pages
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: github-pages-production
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy Pages artifact
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

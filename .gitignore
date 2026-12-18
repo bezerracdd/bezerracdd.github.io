@@ -9,3 +9,11 @@ desktop.ini
 *.log
 *.tmp
 _to_delete/
+
+# Originais privados. Liberar somente versões revisadas para o site.
+/assets/documents/
+/assets/images/certifications/
+*:Zone.Identifier
+
+# Preservar badges originais localmente até comprovar titularidade e autorização.
+/assets/images/badges/

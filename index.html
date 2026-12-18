@@ -1,753 +1,1042 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Diego Bezerra — Data Engineer</title>
-<meta name="description" content="Portfólio de Diego Bezerra — Data Engineer especializado em Data Integration, Data Quality, IDMC e tecnologias MDM.">
+<title>Diego Bezerra — Senior Data Engineer | Technical Lead</title>
+<meta name="description" content="Senior Data Engineer and Technical Lead with 10+ years of experience in data integration, data quality, Informatica, Databricks, PySpark, AWS, and DataOps.">
 <meta name="author" content="Diego Bezerra">
-<link rel="icon" type="image/png" href="favicon.png">
 
+<link rel="canonical" href="https://bezerracdd.github.io/">
+<link rel="alternate" hreflang="en" href="https://bezerracdd.github.io/">
+<link rel="alternate" hreflang="pt-BR" href="https://bezerracdd.github.io/pt/">
+<link rel="alternate" hreflang="x-default" href="https://bezerracdd.github.io/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Diego Bezerra — Data Engineer">
-<meta property="og:description" content="Data Integration · Data Quality · IDMC · MDM">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Diego Bezerra — Senior Data Engineer | Technical Lead">
+<meta property="og:description" content="Data engineering, technical leadership, Informatica, Databricks, PySpark, AWS, and DataOps.">
 <meta property="og:url" content="https://bezerracdd.github.io/">
-<meta property="og:image" content="https://bezerracdd.github.io/images/logoBezerrad.png">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preload" href="assets/fonts/Inter-latin-v21.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/JetBrainsMono-latin-v24.woff2" as="font" type="font/woff2" crossorigin>
 
-<style>
-/* ============================================================
-   Tokens
-   ============================================================ */
-:root{
-  --bg:            #070a12;
-  --bg-elev:       #0d1220;
-  --bg-elev-2:     #121a2b;
-  --line:          #1e2740;
-  --line-soft:     #172033;
-  --text:          #e7ecf5;
-  --text-dim:      #96a3bd;
-  --text-faint:    #64708a;
-  --accent:        #4dd8e6;
-  --accent-2:      #7c8cff;
-  --accent-glow:   rgba(77,216,230,.16);
-  --radius:        16px;
-  --maxw:          1140px;
-  --ease:          cubic-bezier(.22,.68,.35,1);
-}
-
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
-body{
-  margin:0;background:var(--bg);color:var(--text);
-  font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
-  font-size:16px;line-height:1.65;letter-spacing:-.005em;
-  -webkit-font-smoothing:antialiased;overflow-x:hidden;
-}
-img{max-width:100%;display:block}
-a{color:inherit;text-decoration:none}
-::selection{background:var(--accent);color:#04121a}
-
-/* ambient background */
-body::before{
-  content:'';position:fixed;inset:0;z-index:-2;pointer-events:none;
-  background:
-    radial-gradient(60rem 40rem at 12% -8%, rgba(77,216,230,.10), transparent 60%),
-    radial-gradient(50rem 36rem at 92% 6%, rgba(124,140,255,.10), transparent 62%),
-    radial-gradient(46rem 34rem at 50% 108%, rgba(77,216,230,.06), transparent 60%);
-}
-body::after{
-  content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
-  background-image:linear-gradient(var(--line-soft) 1px,transparent 1px),
-                   linear-gradient(90deg,var(--line-soft) 1px,transparent 1px);
-  background-size:64px 64px;
-  mask-image:radial-gradient(ellipse 100% 70% at 50% 0%,#000 20%,transparent 75%);
-  -webkit-mask-image:radial-gradient(ellipse 100% 70% at 50% 0%,#000 20%,transparent 75%);
-}
-
-.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
-
-/* ============================================================
-   Nav
-   ============================================================ */
-.nav{
-  position:fixed;top:0;left:0;right:0;z-index:100;
-  transition:background .3s var(--ease),border-color .3s var(--ease),backdrop-filter .3s;
-  border-bottom:1px solid transparent;
-}
-.nav.stuck{
-  background:rgba(7,10,18,.82);backdrop-filter:blur(14px);
-  -webkit-backdrop-filter:blur(14px);border-bottom-color:var(--line);
-}
-.nav-in{max-width:var(--maxw);margin:0 auto;padding:16px 24px;display:flex;align-items:center;gap:24px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.02em;font-size:17px}
-.brand img{height:19px;width:auto;mix-blend-mode:screen}
-.nav-links{display:flex;gap:6px;margin-left:auto;align-items:center}
-.nav-links a{
-  padding:8px 14px;border-radius:999px;font-size:14.5px;color:var(--text-dim);
-  font-weight:500;transition:color .2s,background .2s;
-}
-.nav-links a:hover{color:var(--text);background:rgba(255,255,255,.05)}
-.nav-links a.active{color:var(--accent)}
-.nav-cta{
-  margin-left:8px;padding:9px 18px !important;border:1px solid var(--line);
-  color:var(--text) !important;background:var(--bg-elev);
-}
-.nav-cta:hover{border-color:var(--accent);color:var(--accent) !important;background:var(--accent-glow) !important}
-
-.burger{display:none;margin-left:auto;background:none;border:1px solid var(--line);
-  border-radius:10px;padding:9px 11px;cursor:pointer}
-.burger span{display:block;width:18px;height:2px;background:var(--text);border-radius:2px}
-.burger span+span{margin-top:4px}
-
-@media(max-width:820px){
-  .burger{display:block}
-  .nav-links{
-    position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;
-    background:rgba(9,13,22,.98);backdrop-filter:blur(14px);
-    border-bottom:1px solid var(--line);padding:10px 16px 18px;
-    display:none;
-  }
-  .nav-links.open{display:flex}
-  .nav-links a{padding:13px 8px;border-radius:8px;width:100%}
-  .nav-cta{margin-left:0;text-align:center;margin-top:8px}
-}
-
-/* ============================================================
-   Hero
-   ============================================================ */
-.hero{min-height:100svh;display:flex;align-items:center;padding:120px 0 80px;position:relative}
-.eyebrow{
-  display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:500;
-  color:var(--text-dim);border:1px solid var(--line);background:var(--bg-elev);
-  padding:7px 15px;border-radius:999px;margin-bottom:28px;
-  font-family:'JetBrains Mono',monospace;letter-spacing:0;
-}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--accent);
-  box-shadow:0 0 0 0 var(--accent-glow);animation:pulse 2.4s infinite}
-@keyframes pulse{
-  0%{box-shadow:0 0 0 0 rgba(77,216,230,.5)}
-  70%{box-shadow:0 0 0 9px rgba(77,216,230,0)}
-  100%{box-shadow:0 0 0 0 rgba(77,216,230,0)}
-}
-h1{
-  font-size:clamp(2.6rem,7.2vw,5rem);line-height:1.02;font-weight:800;
-  letter-spacing:-.04em;margin:0 0 22px;
-}
-h1 .grad{
-  background:linear-gradient(100deg,var(--accent) 0%,var(--accent-2) 100%);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-}
-.rotor{
-  font-family:'JetBrains Mono',monospace;font-size:clamp(1rem,2.4vw,1.4rem);
-  color:var(--accent);height:1.7em;margin-bottom:22px;font-weight:500;
-}
-.rotor .caret{display:inline-block;width:9px;background:var(--accent);
-  margin-left:3px;animation:blink 1.05s step-end infinite;vertical-align:-2px;height:1.05em}
-@keyframes blink{50%{opacity:0}}
-.lede{font-size:clamp(1rem,1.6vw,1.14rem);color:var(--text-dim);max-width:60ch;margin:0 0 38px}
-.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:52px}
-
-.btn{
-  display:inline-flex;align-items:center;gap:9px;padding:13px 26px;border-radius:999px;
-  font-weight:600;font-size:15px;transition:transform .2s var(--ease),box-shadow .25s,background .25s,border-color .25s,color .25s;
-  border:1px solid transparent;cursor:pointer;
-}
-.btn:hover{transform:translateY(-2px)}
-.btn-primary{background:linear-gradient(100deg,var(--accent),var(--accent-2));color:#050a14;
-  box-shadow:0 6px 26px -8px rgba(77,216,230,.55)}
-.btn-primary:hover{box-shadow:0 12px 34px -8px rgba(77,216,230,.7)}
-.btn-ghost{border-color:var(--line);color:var(--text);background:var(--bg-elev)}
-.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
-
-.hero-stats{display:flex;gap:44px;flex-wrap:wrap;padding-top:34px;border-top:1px solid var(--line-soft)}
-.hero-stats .k{font-size:1.65rem;font-weight:700;letter-spacing:-.03em;display:block}
-.hero-stats .l{font-size:12.5px;color:var(--text-faint);text-transform:uppercase;
-  letter-spacing:.09em;font-weight:500}
-
-/* ============================================================
-   Sections
-   ============================================================ */
-section{padding:104px 0;position:relative}
-.sec-head{margin-bottom:52px;max-width:64ch}
-.kicker{
-  font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--accent);
-  letter-spacing:.14em;text-transform:uppercase;font-weight:500;display:block;margin-bottom:14px;
-}
-h2{font-size:clamp(1.85rem,4vw,2.7rem);font-weight:700;letter-spacing:-.035em;
-  line-height:1.12;margin:0 0 16px}
-.sec-head p{color:var(--text-dim);margin:0;font-size:1.02rem}
-
-.card{
-  background:linear-gradient(160deg,var(--bg-elev) 0%,rgba(13,18,32,.55) 100%);
-  border:1px solid var(--line);border-radius:var(--radius);padding:28px;
-  transition:border-color .28s var(--ease),transform .28s var(--ease),background .28s;
-}
-.card:hover{border-color:#2b3752;transform:translateY(-3px);
-  background:linear-gradient(160deg,var(--bg-elev-2) 0%,rgba(13,18,32,.6) 100%)}
-
-.grid{display:grid;gap:20px}
-.grid>.card{display:flex;flex-direction:column}
-.g2{grid-template-columns:repeat(2,1fr)}
-.g3{grid-template-columns:repeat(3,1fr)}
-@media(max-width:900px){.g3{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:680px){.g2,.g3{grid-template-columns:1fr}}
-
-/* About */
-.about-grid{display:grid;grid-template-columns:1.35fr .95fr;gap:56px;align-items:start}
-@media(max-width:900px){.about-grid{grid-template-columns:1fr;gap:36px}}
-.about-body p{color:var(--text-dim);margin:0 0 18px}
-.about-body strong{color:var(--text);font-weight:600}
-.facts{display:grid;gap:2px;border:1px solid var(--line);border-radius:var(--radius);
-  overflow:hidden;background:var(--line-soft)}
-.fact{background:var(--bg-elev);padding:17px 22px;display:flex;justify-content:space-between;
-  gap:16px;align-items:center;font-size:14.5px}
-.fact .lbl{color:var(--text-faint)}
-.fact .val{font-weight:600;text-align:right}
-
-/* Skills */
-.skill-group{margin-bottom:30px}
-.skill-group h3{font-size:13px;text-transform:uppercase;letter-spacing:.11em;
-  color:var(--text-faint);font-weight:600;margin:0 0 14px}
-.tags{display:flex;flex-wrap:wrap;gap:9px}
-.tag{
-  font-family:'JetBrains Mono',monospace;font-size:13px;padding:8px 15px;
-  border-radius:9px;border:1px solid var(--line);background:var(--bg-elev);
-  color:var(--text-dim);transition:.22s var(--ease);
-}
-.tag:hover{border-color:var(--accent);color:var(--accent);
-  background:var(--accent-glow);transform:translateY(-2px)}
-
-/* Timeline */
-.tl{position:relative;padding-left:30px}
-.tl::before{content:'';position:absolute;left:5px;top:6px;bottom:6px;width:1px;
-  background:linear-gradient(180deg,var(--accent),var(--line) 55%,transparent)}
-.tl-item{position:relative;padding-bottom:38px}
-.tl-item:last-child{padding-bottom:0}
-.tl-item::before{content:'';position:absolute;left:-30px;top:7px;width:11px;height:11px;
-  border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
-.tl-date{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--accent);
-  letter-spacing:.03em;margin-bottom:5px}
-.tl-item h3{margin:0 0 3px;font-size:1.1rem;font-weight:650;letter-spacing:-.02em}
-.tl-org{font-size:14px;color:var(--text-faint);margin-bottom:10px}
-.tl-item p{margin:0;color:var(--text-dim);font-size:15px}
-
-.todo{
-  border:1px dashed #33406b;border-radius:12px;padding:16px 20px;font-size:14px;
-  color:var(--text-faint);background:rgba(124,140,255,.05);
-}
-
-/* Projects */
-.proj{display:flex;flex-direction:column;gap:14px;height:100%}
-.proj-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-.proj-icon{
-  width:40px;height:40px;border-radius:11px;display:grid;place-items:center;flex:none;
-  background:var(--accent-glow);border:1px solid var(--line);color:var(--accent);
-}
-.proj-icon svg{width:19px;height:19px}
-.proj h3{margin:0;font-size:1.06rem;font-weight:650;letter-spacing:-.02em}
-.proj p{margin:0;color:var(--text-dim);font-size:14.5px;flex:1}
-.proj-tags{display:flex;flex-wrap:wrap;gap:7px}
-.proj-tags span{font-family:'JetBrains Mono',monospace;font-size:11.5px;
-  color:var(--text-faint);border:1px solid var(--line);padding:4px 9px;border-radius:6px}
-.proj-link{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;
-  color:var(--accent);margin-top:2px}
-.proj-link svg{width:14px;height:14px;transition:transform .22s var(--ease)}
-a.card:hover .proj-link svg{transform:translate(3px,-3px)}
-
-/* Contact */
-.contact-box{
-  border:1px solid var(--line);border-radius:22px;padding:clamp(32px,5vw,60px);
-  background:
-    radial-gradient(30rem 18rem at 18% 0%, rgba(77,216,230,.10), transparent 65%),
-    linear-gradient(160deg,var(--bg-elev),rgba(13,18,32,.4));
-  text-align:center;
-}
-.contact-box h2{margin-bottom:14px}
-.contact-box p{color:var(--text-dim);max-width:52ch;margin:0 auto 32px}
-.contact-links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-
-footer{border-top:1px solid var(--line-soft);padding:34px 0;
-  color:var(--text-faint);font-size:13.5px}
-.foot-in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
-.foot-in a:hover{color:var(--accent)}
-
-/* Reveal */
-.rv{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
-.rv.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){
-  .rv{opacity:1;transform:none;transition:none}
-  html{scroll-behavior:auto}
-  .dot,.caret{animation:none}
-}
-
-/* Back to top */
-.top-btn{
-  position:fixed;right:22px;bottom:22px;width:42px;height:42px;border-radius:50%;
-  display:grid;place-items:center;background:var(--bg-elev-2);border:1px solid var(--line);
-  color:var(--text-dim);opacity:0;pointer-events:none;transition:.3s var(--ease);z-index:90;
-}
-.top-btn.show{opacity:1;pointer-events:auto}
-.top-btn:hover{color:var(--accent);border-color:var(--accent);transform:translateY(-3px)}
-</style>
+<link rel="stylesheet" href="assets/css/main.css">
+<script type="module" src="assets/js/main.js" onerror="document.documentElement.classList.remove('js')"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://bezerracdd.github.io/#webpage","url":"https://bezerracdd.github.io/","name":"Diego Bezerra — Senior Data Engineer | Technical Lead","inLanguage":"en","about":{"@id":"https://bezerracdd.github.io/#diego-bezerra"}},{"@type":"Person","@id":"https://bezerracdd.github.io/#diego-bezerra","name":"Diego Bezerra","jobTitle":["Senior Data Engineer","Technical Lead"],"url":"https://bezerracdd.github.io/","sameAs":["https://www.linkedin.com/in/diego-bezerra-30801336/","https://github.com/bezerracdd"]}]}</script>
 </head>
 <body id="top">
-
-<!-- ================= NAV ================= -->
-<nav class="nav" id="nav">
-  <div class="nav-in">
-    <a class="brand" href="#top">
-      <img src="images/logoBezerrad.png" alt="Diego Bezerra">
+<a class="skip-link" href="#conteudo">Skip to content</a>
+<nav class="nav" id="nav" aria-label="Main navigation">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Diego Bezerra — home">
+      <svg aria-hidden="true" focusable="false" width="46" height="34" viewBox="0 0 46 34" fill="none" stroke-width="4.5" stroke-linejoin="round">
+        <path stroke="var(--primary)" d="M3 4h8a13 13 0 0 1 0 26H3V12"/>
+        <path stroke="var(--secondary)" d="M23 4h12a6.5 6.5 0 1 1 0 13h-5 6a6.5 6.5 0 0 1 0 13H23"/>
+      </svg>
+      <span>Diego Bezerra</span>
     </a>
-    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false">
+    <button type="button" class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
       <span></span><span></span><span></span>
     </button>
     <div class="nav-links" id="navLinks">
-      <a href="#sobre">Sobre</a>
+      <a href="#top">Home</a>
+      <a href="#sobre">About</a>
       <a href="#skills">Skills</a>
-      <a href="#experiencia">Experiência</a>
-      <a href="#projetos">Projetos</a>
-      <a class="nav-cta" href="#contato">Contato</a>
+      <a href="#experiencia">Professional Experience</a>
+      <a href="#certificacoes">Certifications</a>
+      <a href="#formacao">Education</a>
+      <a href="#projetos">Projects</a>
+      <a href="#cases">Case Studies</a>
+      <a class="nav-cta" href="#contato">
+        <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+          <rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3 6 9 7 9-7"/>
+        </svg>
+        Contact
+      </a>
+      <div class="language-switch" aria-label="Language selector">
+        <a href="/" lang="en" aria-current="page" aria-label="English selected">EN</a>
+        <a href="/pt/" lang="pt-BR" hreflang="pt-BR" aria-label="Português">PT</a>
+      </div>
     </div>
   </div>
 </nav>
 
-<!-- ================= HERO ================= -->
+<main id="conteudo" tabindex="-1">
 <header class="hero">
-  <div class="wrap">
-    <div class="rv">
-      <span class="eyebrow"><span class="dot"></span> Florianópolis, SC · Brasil</span>
+  <svg class="wave" aria-hidden="true" focusable="false" viewBox="0 0 1000 520" preserveAspectRatio="none" fill="none">
+    <defs>
+      <linearGradient id="flow">
+        <stop stop-color="var(--primary)" stop-opacity="0"/>
+        <stop offset=".42" stop-color="var(--primary)"/>
+        <stop offset=".72" stop-color="var(--accent)"/>
+        <stop offset="1" stop-color="var(--secondary)"/>
+      </linearGradient>
+      <path id="strand" stroke="url(#flow)" d="M0 380 C250 540 335 100 650 225 S864 50 1170 95"/>
+      <g id="bundle">
+        <use href="#strand"/>
+        <use href="#strand" x="-6" y="5"/>
+        <use href="#strand" x="-12" y="10"/>
+        <use href="#strand" x="-18" y="15"/>
+        <use href="#strand" x="-24" y="20"/>
+      </g>
+    </defs>
+    <g>
+      <use href="#bundle"/>
+      <use href="#bundle" x="-30" y="25"/>
+      <use href="#bundle" x="-60" y="50"/>
+      <use href="#bundle" x="-90" y="75"/>
+      <use href="#bundle" x="-120" y="100"/>
+      <use href="#bundle" x="-150" y="125"/>
+    </g>
+  </svg>
+  <div class="wrap hero-grid">
+    <div class="intro">
+      <p class="location">
+        <svg aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/>
+        </svg>
+        Florianópolis, Brazil
+      </p>
+      <h1>Diego Bezerra<span aria-hidden="true">.</span></h1>
+      <p class="role" lang="en">Senior Data Engineer <span>|</span> Technical Lead</p>
     </div>
-    <h1 class="rv">Olá, eu sou<br><span class="grad">Diego Bezerra</span></h1>
-    <div class="rotor rv" aria-live="polite"><span id="rotorText"></span><span class="caret"></span></div>
-    <p class="lede rv">
-      Data Engineer focado em integração de dados, qualidade de dados e plataformas MDM.
-      Construo pipelines confiáveis que transformam dados dispersos em informação
-      consistente e pronta para o negócio.
-    </p>
-    <div class="hero-actions rv">
-      <a class="btn btn-primary" href="#projetos">
-        Ver projetos
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="16" height="16"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-      <a class="btn btn-ghost" href="https://www.linkedin.com/in/diego-bezerra-30801336" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95C20.5 8.75 21 11 21 14v7h-4v-6.2c0-1.5-.03-3.4-2.1-3.4s-2.4 1.6-2.4 3.3V21H9z"/></svg>
-        LinkedIn
-      </a>
-      <a class="btn btn-ghost" href="https://github.com/bezerracdd" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.55v-2.1c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.06-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.74 1.27 3.4.97.11-.76.41-1.27.75-1.56-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.3-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.82 1.18 1.85 1.18 3.11 0 4.43-2.69 5.4-5.26 5.69.42.36.8 1.08.8 2.18v3.23c0 .3.2.66.8.55A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg>
-        GitHub
-      </a>
-    </div>
-    <div class="hero-stats rv">
-      <div><span class="k">Data</span><span class="l">Engineering</span></div>
-      <div><span class="k">IDMC</span><span class="l">Informatica Cloud</span></div>
-      <div><span class="k">MDM</span><span class="l">Master Data</span></div>
-      <div><span class="k">Spark</span><span class="l">Processamento distribuído</span></div>
-    </div>
-  </div>
-</header>
-
-<!-- ================= SOBRE ================= -->
-<section id="sobre">
-  <div class="wrap">
-    <div class="about-grid">
-      <div class="about-body rv">
-        <span class="kicker">01 — Sobre</span>
-        <h2>Dado bom é dado em que se pode confiar</h2>
-        <p>
-          Sou <strong>Data Engineer</strong> e trabalho na camada em que os dados deixam de ser
-          arquivos soltos e passam a ser um ativo: <strong>integração</strong>, <strong>qualidade</strong>
-          e <strong>gestão de dados mestres</strong>.
-        </p>
-        <p>
-          No dia a dia atuo com <strong>IDMC (Informatica Intelligent Data Management Cloud)</strong>
-          e tecnologias de <strong>MDM</strong>, desenhando fluxos de ingestão, transformação e
-          consolidação que sustentam relatórios, produtos de dados e decisões de negócio.
-        </p>
-        <p>
-          Fora do trabalho, mantenho projetos de estudo em <strong>Python</strong> e
-          <strong>Apache Spark</strong> — pipelines de exploração com Spark SQL, ETL distribuído
-          e detecção de anomalias com machine learning. Aprendo construindo.
-        </p>
+    <div class="portrait">
+      <svg aria-hidden="true" focusable="false" class="orbit" viewBox="0 0 480 480" fill="none" stroke="currentColor">
+        <defs>
+          <linearGradient id="spectrum" x1="0" y1="0" x2="1" y2="1">
+            <stop stop-color="var(--primary)"/>
+            <stop offset=".55" stop-color="var(--secondary)"/>
+            <stop offset="1" stop-color="var(--accent)"/>
+          </linearGradient>
+          <!-- O fundo branco do retrato fica transparente só na apresentação. -->
+          <filter id="portrait-key" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+            <feColorMatrix type="matrix" values="1 0 0 0 0
+                                                 0 1 0 0 0
+                                                 0 0 1 0 0
+                                                 0 0 -12 0 11.3"/>
+            <feMorphology operator="erode" radius="1" result="silhouette"/>
+            <feComposite in="SourceGraphic" in2="silhouette" operator="in"/>
+          </filter>
+        </defs>
+        <circle cx="240" cy="240" r="228" stroke-opacity=".25"/>
+        <circle cx="240" cy="240" r="213" stroke-dasharray="1 8" stroke-width="3" stroke-opacity=".55"/>
+        <circle cx="240" cy="240" r="199" stroke="url(#spectrum)" stroke-width="2" stroke-opacity=".75"/>
+        <circle cx="240" cy="240" r="228" stroke="url(#spectrum)" stroke-dasharray="175 386 85 260 98 429" stroke-width="2" transform="rotate(-78 240 240)"/>
+        <g stroke="none">
+          <circle cx="89" cy="69" r="5" fill="var(--primary)"/>
+          <circle cx="447" cy="144" r="6" fill="var(--secondary)"/>
+          <circle cx="411" cy="391" r="5" fill="var(--accent)"/>
+          <circle cx="29" cy="326" r="4" fill="var(--secondary)"/>
+        </g>
+      </svg>
+      <div class="portrait-image">
+        <img src="assets/images/profile/diego-bezerra.jpg" width="1199" height="1600" fetchpriority="high" alt="Portrait of Diego Bezerra">
       </div>
-      <aside class="rv">
-        <div class="facts">
-          <div class="fact"><span class="lbl">Nome</span><span class="val">Diego Bezerra</span></div>
-          <div class="fact"><span class="lbl">Função</span><span class="val">Data Engineer</span></div>
-          <div class="fact"><span class="lbl">Localização</span><span class="val">Florianópolis · SC</span></div>
-          <div class="fact"><span class="lbl">Foco</span><span class="val">Integration · Quality · MDM</span></div>
-          <div class="fact"><span class="lbl">Idiomas</span><span class="val">Português · Inglês</span></div>
-          <div class="fact"><span class="lbl">GitHub</span><span class="val"><a href="https://github.com/bezerracdd" target="_blank" rel="noopener">@bezerracdd</a></span></div>
-        </div>
-      </aside>
-    </div>
-  </div>
-</section>
-
-<!-- ================= SKILLS ================= -->
-<section id="skills">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <span class="kicker">02 — Skills</span>
-      <h2>Tecnologias com que trabalho</h2>
-      <p>Ferramentas e linguagens que uso para mover, tratar e governar dados.</p>
-    </div>
-
-    <div class="grid g2">
-      <div class="card rv">
-        <div class="skill-group" style="margin-bottom:0">
-          <h3>Integração &amp; Master Data</h3>
-          <div class="tags">
-            <span class="tag">Informatica IDMC</span>
-            <span class="tag">Cloud Data Integration</span>
-            <span class="tag">MDM</span>
-            <span class="tag">Data Quality</span>
-            <span class="tag">ETL / ELT</span>
-            <span class="tag">Data Modeling</span>
-            <span class="tag">Data Governance</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="card rv">
-        <div class="skill-group" style="margin-bottom:0">
-          <h3>Engenharia &amp; Processamento</h3>
-          <div class="tags">
-            <span class="tag">Python</span>
-            <span class="tag">SQL</span>
-            <span class="tag">Apache Spark</span>
-            <span class="tag">PySpark</span>
-            <span class="tag">Spark SQL</span>
-            <span class="tag">Spark MLlib</span>
-            <span class="tag">Pipelines de dados</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="card rv">
-        <div class="skill-group" style="margin-bottom:0">
-          <h3>Dados &amp; Armazenamento</h3>
-          <div class="tags">
-            <span class="tag">Data Warehouse</span>
-            <span class="tag">Data Lake</span>
-            <span class="tag">Bancos relacionais</span>
-            <span class="tag">NoSQL</span>
-            <span class="tag">Cloud</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="card rv">
-        <div class="skill-group" style="margin-bottom:0">
-          <h3>Web &amp; Ferramentas</h3>
-          <div class="tags">
-            <span class="tag">Git &amp; GitHub</span>
-            <span class="tag">Linux</span>
-            <span class="tag">HTML5</span>
-            <span class="tag">CSS</span>
-            <span class="tag">JavaScript</span>
-          </div>
-        </div>
+      <div class="rotor" lang="en">
+        <span aria-hidden="true" class="prompt">&gt;</span>
+        <span aria-hidden="true" id="rotorText">Data Integration</span>
+        <button type="button" id="toggleRotor" lang="en" aria-label="Pause specialty animation" hidden>
+          <svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
+            <path class="pause" d="M3 2h3v12H3zm7 0h3v12h-3z"/>
+            <path class="play" d="M4 2l10 6-10 6z"/>
+          </svg>
+        </button>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- ================= EXPERIÊNCIA ================= -->
-<section id="experiencia">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <span class="kicker">03 — Trajetória</span>
-      <h2>Experiência e formação</h2>
-      <p>Onde apliquei esse conhecimento na prática.</p>
-    </div>
-
-    <div class="grid g2" style="gap:56px">
-      <div class="rv">
-        <h3 style="font-size:13px;text-transform:uppercase;letter-spacing:.11em;color:var(--text-faint);margin:0 0 22px">Experiência</h3>
-        <div class="tl">
-          <div class="tl-item">
-            <div class="tl-date">Atual</div>
-            <h3>Data Engineer</h3>
-            <div class="tl-org">Data Integration · Data Quality · IDMC · MDM</div>
-            <p>Desenvolvimento e sustentação de pipelines de integração de dados, rotinas de qualidade
-               e soluções de gestão de dados mestres.</p>
-          </div>
-          <div class="tl-item">
-            <div class="tl-date">— · —</div>
-            <h3>[Cargo anterior]</h3>
-            <div class="tl-org">[Empresa] · [Período]</div>
-            <p>[Descreva aqui as principais responsabilidades e entregas desta posição.]</p>
-          </div>
-        </div>
-        <div class="todo" style="margin-top:20px">
-          ✎ Substitua os itens em colchetes pelas suas experiências reais (empresa, cargo, período e entregas).
-        </div>
-      </div>
-
-      <div class="rv">
-        <h3 style="font-size:13px;text-transform:uppercase;letter-spacing:.11em;color:var(--text-faint);margin:0 0 22px">Formação &amp; Certificações</h3>
-        <div class="tl">
-          <div class="tl-item">
-            <div class="tl-date">[Ano]</div>
-            <h3>[Curso / Graduação]</h3>
-            <div class="tl-org">[Instituição]</div>
-            <p>[Breve descrição do que foi estudado.]</p>
-          </div>
-          <div class="tl-item">
-            <div class="tl-date">[Ano]</div>
-            <h3>[Certificação]</h3>
-            <div class="tl-org">[Emissor]</div>
-            <p>[Breve descrição.]</p>
-          </div>
-        </div>
-        <div class="todo" style="margin-top:20px">
-          ✎ Adicione aqui sua formação acadêmica e certificações (ex.: Informatica, cloud, dados).
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= PROJETOS ================= -->
-<section id="projetos">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <span class="kicker">04 — Projetos</span>
-      <h2>O que eu construo</h2>
-      <p>Projetos públicos no meu GitHub — código aberto para quem quiser olhar por dentro.</p>
-    </div>
-
-    <div class="grid g3">
-      <a class="card rv" href="https://github.com/bezerracdd/project-01-data-pipeline-sparksql" target="_blank" rel="noopener">
-        <div class="proj">
-          <div class="proj-top">
-            <div class="proj-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg>
-            </div>
-          </div>
-          <h3>Data Pipeline com Spark SQL</h3>
-          <p>Pipeline de exploração de dados e operações SQL distribuídas sobre Apache Spark,
-             cobrindo ingestão, transformação e consulta analítica.</p>
-          <div class="proj-tags"><span>Python</span><span>Apache Spark</span><span>Spark SQL</span></div>
-          <span class="proj-link">Ver no GitHub
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M9 7h8v8"/></svg>
-          </span>
-        </div>
-      </a>
-
-      <a class="card rv" href="https://github.com/bezerracdd/project-02-financial-anomaly-ml-detection" target="_blank" rel="noopener">
-        <div class="proj">
-          <div class="proj-top">
-            <div class="proj-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 17l5-6 4 4 5-7 4 5"/><path d="M3 21h18"/></svg>
-            </div>
-          </div>
-          <h3>Detecção de Anomalias Financeiras</h3>
-          <p>Pipeline de ETL distribuído com Apache Spark para detectar transações suspeitas,
-             da ingestão com validação de schema até o modelo de machine learning.</p>
-          <div class="proj-tags"><span>PySpark</span><span>MLlib</span><span>ETL</span></div>
-          <span class="proj-link">Ver no GitHub
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M9 7h8v8"/></svg>
-          </span>
-        </div>
-      </a>
-
-      <a class="card rv" href="https://github.com/bezerracdd/python-Aplication-IA" target="_blank" rel="noopener">
-        <div class="proj">
-          <div class="proj-top">
-            <div class="proj-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M9 3v4M15 3v4M9 13h.01M15 13h.01"/></svg>
-            </div>
-          </div>
-          <h3>Python &amp; Inteligência Artificial</h3>
-          <p>Repositório de estudos práticos em Python aplicado a ciência de dados
-             e inteligência artificial.</p>
-          <div class="proj-tags"><span>Python</span><span>Data Science</span><span>IA</span></div>
-          <span class="proj-link">Ver no GitHub
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M9 7h8v8"/></svg>
-          </span>
-        </div>
-      </a>
-
-      <a class="card rv" href="https://github.com/bezerracdd/web-moderno-db" target="_blank" rel="noopener">
-        <div class="proj">
-          <div class="proj-top">
-            <div class="proj-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13.5 6l-3 12"/></svg>
-            </div>
-          </div>
-          <h3>Web Moderno</h3>
-          <p>Estudos de desenvolvimento web moderno com HTML, CSS e JavaScript,
-             incluindo integração com bancos de dados.</p>
-          <div class="proj-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
-          <span class="proj-link">Ver no GitHub
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M9 7h8v8"/></svg>
-          </span>
-        </div>
-      </a>
-
-      <a class="card rv" href="https://github.com/bezerracdd/week-ai-data-engineer" target="_blank" rel="noopener">
-        <div class="proj">
-          <div class="proj-top">
-            <div class="proj-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/></svg>
-            </div>
-          </div>
-          <h3>Week AI · Data Engineer</h3>
-          <p>Material e exercícios de imersão em engenharia de dados aplicada
-             a inteligência artificial.</p>
-          <div class="proj-tags"><span>Data Engineering</span><span>IA</span></div>
-          <span class="proj-link">Ver no GitHub
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M9 7h8v8"/></svg>
-          </span>
-        </div>
-      </a>
-
-      <a class="card rv" href="https://github.com/bezerracdd?tab=repositories" target="_blank" rel="noopener">
-        <div class="proj">
-          <div class="proj-top">
-            <div class="proj-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
-            </div>
-          </div>
-          <h3>Todos os repositórios</h3>
-          <p>Veja a lista completa de projetos, experimentos e materiais de estudo
-             publicados no meu GitHub.</p>
-          <div class="proj-tags"><span>@bezerracdd</span></div>
-          <span class="proj-link">Abrir GitHub
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M9 7h8v8"/></svg>
-          </span>
-        </div>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ================= CONTATO ================= -->
-<section id="contato">
-  <div class="wrap">
-    <div class="contact-box rv">
-      <span class="kicker">05 — Contato</span>
-      <h2>Vamos conversar sobre dados?</h2>
-      <p>Aberto a trocas sobre integração de dados, qualidade, MDM e engenharia em geral.
-         Me chame por qualquer um dos canais abaixo.</p>
-      <div class="contact-links">
-        <a class="btn btn-primary" href="mailto:cdiegoll@gmail.com">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-          Enviar e-mail
+    <div class="hero-body">
+      <p class="lede">Senior Data Engineer and Technical Lead with 10+ years of experience in data engineering, data integration, data quality, and master data management. Specialized in Informatica, Databricks, PySpark, and data platform modernization.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#projetos">
+          View projects
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="19" height="19"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
         </a>
         <a class="btn btn-ghost" href="https://www.linkedin.com/in/diego-bezerra-30801336" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95C20.5 8.75 21 11 21 14v7h-4v-6.2c0-1.5-.03-3.4-2.1-3.4s-2.4 1.6-2.4 3.3V21H9z"/></svg>
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor" width="19" height="19"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95C20.5 8.75 21 11 21 14v7h-4v-6.2c0-1.5-.03-3.4-2.1-3.4s-2.4 1.6-2.4 3.3V21H9z"/></svg>
           LinkedIn
         </a>
         <a class="btn btn-ghost" href="https://github.com/bezerracdd" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.55v-2.1c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.06-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.74 1.27 3.4.97.11-.76.41-1.27.75-1.56-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.3-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.82 1.18 1.85 1.18 3.11 0 4.43-2.69 5.4-5.26 5.69.42.36.8 1.08.8 2.18v3.23c0 .3.2.66.8.55A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg>
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor" width="19" height="19"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.55v-2.1c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.06-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.74 1.27 3.4.97.11-.76.41-1.27.75-1.56-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.3-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.82 1.18 1.85 1.18 3.11 0 4.43-2.69 5.4-5.26 5.69.42.36.8 1.08.8 2.18v3.23c0 .3.2.66.8.55A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg>
           GitHub
         </a>
       </div>
     </div>
   </div>
+  <ul class="wrap highlights" aria-label="Specialties">
+    <li>
+      <svg aria-hidden="true" focusable="false" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="m16 3 14 7-14 7L2 10zM2 16l14 7 14-7M2 22l14 7 14-7"/></svg>
+      <span lang="en">Informatica<br> PowerCenter &amp; IDMC</span>
+    </li>
+    <li>
+      <svg aria-hidden="true" focusable="false" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="m3 9 13-6 13 6-13 6L3 9m0 5v3l13 6 13-6v-3m-26 7v2l13 6 13-6v-2"/></svg>
+      <span lang="en">Databricks<br> &amp; PySpark</span>
+    </li>
+    <li>
+      <svg aria-hidden="true" focusable="false" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="16" cy="7" rx="11" ry="4.5"/><path d="M5 7v18a11 4.5 0 0 0 22 0V7M5 16a11 4.5 0 0 0 22 0"/></svg>
+      <span lang="en">Master Data<br> Management</span>
+    </li>
+    <li>
+      <svg aria-hidden="true" focusable="false" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="m16 2 11 4v8c0 8-5 13-11 16C10 27 5 22 5 14V6z"/><path d="m11 15 3 3 7-7"/></svg>
+      <span lang="en">Data<br> Quality</span>
+    </li>
+    <li>
+      <svg aria-hidden="true" focusable="false" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M9 24a7 7 0 1 1 .5-14A9 9 0 0 1 27 14a5 5 0 0 1-2 10H9z"/></svg>
+      <span lang="en">AWS<br> &amp; DataOps</span>
+    </li>
+  </ul>
+</header>
+
+<!-- ================= SOBRE ================= -->
+<section id="sobre" tabindex="-1" aria-labelledby="sobre-titulo">
+  <div class="wrap about-grid">
+    <div class="about-body">
+      <span class="kicker">01 — About Me</span>
+      <h2 id="sobre-titulo">Turning data into <span>business value.</span></h2>
+      <p>
+        I am a <strong>Senior Data Engineer and Technical Lead</strong> with 10+ years of experience in enterprise data development, integration, quality, and management.
+      </p>
+      <p>
+        Throughout my career, I have contributed to platform modernization, cloud migration, data pipeline development, and the implementation of <span lang="en">Master Data Management</span> (MDM).
+      </p>
+      <p>
+        My experience combines established integration technologies such as Informatica PowerCenter with modern platforms including Informatica IDMC, Databricks, PySpark, Delta Lake, and AWS.
+      </p>
+      <p>
+        I hold a degree in Computer Science, an MBA in <span lang="en">Business Intelligence</span>, and a postgraduate specialization in DataOps Engineering. I am also developing my knowledge of AI Engineering, Generative AI, LLMs, RAG, and AI Agents.
+      </p>
+      <p class="about-principle">
+        I believe data solutions should be reliable, scalable, sustainable, and aligned with business needs.
+      </p>
+    </div>
+
+    <div class="about-summary">
+      <ul class="about-indicators" aria-label="Professional highlights">
+        <li>
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+            <rect x="3" y="5" width="18" height="16" rx="3"/>
+            <path d="M7 3v4m10-4v4M3 10h18m-13 5 2.5 2.5L16 12.5"/>
+          </svg>
+          <strong>10+</strong>
+          <span>years of experience</span>
+        </li>
+        <li>
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+            <circle cx="9" cy="7.5" r="3.5"/>
+            <path d="M2 20v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1M16 4.25a3.5 3.5 0 0 1 0 6.5M18 14a5.5 5.5 0 0 1 4 5.3v.7"/>
+          </svg>
+          <strong lang="en">Technical Lead</strong>
+          <span>Technical leadership</span>
+        </li>
+        <li>
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+            <path d="m1.5 9 10.5-5 10.5 5L12 14zM5.5 11v6c4 3.5 9 3.5 13 0v-6M22.5 9v7"/>
+          </svg>
+          <strong>DataOps</strong>
+          <span>Postgraduate specialization</span>
+        </li>
+        <li>
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+            <path d="M12 5a3 3 0 0 0-6 0 4 4 0 0 0-2.5 6 4 4 0 0 0 1 7A3.8 3.8 0 0 0 12 18V5Zm0 4H9L7 7m5 7H9l-2 2m5-9h3l2-2m-5 7h7m-7 5h3l2 2"/>
+            <circle cx="18" cy="4" r="1.5"/><circle cx="20.5" cy="12" r="1.5"/><circle cx="18" cy="20" r="1.5"/>
+          </svg>
+          <strong lang="en">AI Engineering</strong>
+          <span>Ongoing development</span>
+        </li>
+      </ul>
+
+      <h3 id="sobre-especialidades">Specialties</h3>
+      <ul class="about-specialties" aria-labelledby="sobre-especialidades" lang="en">
+        <li>
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+            <path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/>
+          </svg>
+          Data Engineering &amp; Lakehouse
+        </li>
+        <li>
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+            <rect x="2" y="9" width="6" height="6" rx="1.5"/>
+            <rect x="16" y="2" width="6" height="6" rx="1.5"/>
+            <rect x="16" y="16" width="6" height="6" rx="1.5"/>
+            <path d="M8 12h4m4-7h-2a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h2"/>
+          </svg>
+          Enterprise Data Integration
+        </li>
+        <li>
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+            <path d="m12 2 8 3v6c0 5.5-3.5 9-8 11-4.5-2-8-5.5-8-11V5zM8.5 11.5l2.5 2.5 5-5"/>
+          </svg>
+          MDM &amp; Data Quality
+        </li>
+        <li>
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+            <path d="M6 19a5 5 0 1 1 .5-10 7 7 0 0 1 13.6 2.2A4 4 0 0 1 19 19z"/>
+          </svg>
+          Cloud &amp; DataOps
+        </li>
+      </ul>
+    </div>
+  </div>
 </section>
+
+<!-- ================= SKILLS ================= -->
+<section id="skills" tabindex="-1" aria-labelledby="skills-titulo">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">02 — Skills</span>
+      <h2 id="skills-titulo">Technical <span>Skills.</span></h2>
+    </div>
+
+    <div class="grid skill-grid">
+      <article class="skill-group">
+        <div class="skill-highlights">
+          <h3 lang="en" id="skill-engenharia">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+              <path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/>
+            </svg>
+            Data Engineering &amp; Lakehouse
+          </h3>
+          <p>I model data for analytics and build ETL and ELT pipelines.</p>
+          <h4>Professional highlights</h4>
+          <ul class="skill-tags" lang="en">
+            <li>Databricks</li>
+            <li>PySpark</li>
+            <li>Delta Lake</li>
+          </ul>
+        </div>
+        <details>
+          <summary aria-labelledby="mais-engenharia skill-engenharia">
+            <span id="mais-engenharia">10 more skills</span>
+          </summary>
+          <h4>Professional use</h4>
+          <ul class="skill-tags" lang="en">
+            <li>Apache Spark</li>
+            <li>Python</li>
+            <li>SQL</li>
+            <li>Spark SQL</li>
+            <li>ETL / ELT</li>
+            <li>Data Warehouse</li>
+            <li>Data Modeling</li>
+          </ul>
+          <h4>Training and labs</h4>
+          <ul class="skill-tags" lang="en">
+            <li>Data Lake</li>
+          </ul>
+          <h4>Additional knowledge</h4>
+          <ul class="skill-tags" lang="en">
+            <li>Unity Catalog</li>
+            <li>Databricks Workflows</li>
+          </ul>
+        </details>
+      </article>
+
+      <article class="skill-group">
+        <div class="skill-highlights">
+          <h3 lang="en" id="skill-informatica">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+              <rect x="2" y="9" width="6" height="6" rx="1.5"/><rect x="16" y="2" width="6" height="6" rx="1.5"/><rect x="16" y="16" width="6" height="6" rx="1.5"/>
+              <path d="M8 12h4m4-7h-2a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h2"/>
+            </svg>
+            Informatica Ecosystem
+          </h3>
+          <p>I integrate data and applications across enterprise systems and cloud services.</p>
+          <h4>Professional highlights</h4>
+          <ul class="skill-tags" lang="en">
+            <li>Informatica PowerCenter</li>
+            <li>Informatica IDMC</li>
+          </ul>
+        </div>
+        <details>
+          <summary aria-labelledby="mais-informatica skill-informatica">
+            <span id="mais-informatica">7 more skills</span>
+          </summary>
+          <h4>Professional use</h4>
+          <ul class="skill-tags" lang="en">
+            <li>Cloud Data Integration (CDI)</li>
+            <li>Cloud Application Integration (CAI)</li>
+            <li>Cloud Data Quality (CDQ)</li>
+            <li>Informatica Data Quality (IDQ)</li>
+            <li>REST APIs</li>
+          </ul>
+          <h4>Training and labs</h4>
+          <ul class="skill-tags" lang="en">
+            <li>Informatica Developer</li>
+            <li>Informatica Analyst</li>
+          </ul>
+        </details>
+      </article>
+
+      <article class="skill-group">
+        <div class="skill-highlights">
+          <h3 lang="en" id="skill-mdm">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+              <path d="m12 2 8 3v6c0 5.5-3.5 9-8 11-4.5-2-8-5.5-8-11V5zM8.5 11.5l2.5 2.5 5-5"/>
+            </svg>
+            MDM &amp; Data Quality
+          </h3>
+          <p>I define rules to identify duplicates and consolidate trusted master records.</p>
+          <h4>Professional highlights</h4>
+          <ul class="skill-tags" lang="en">
+            <li>Informatica MDM Hub</li>
+            <li>Entity 360</li>
+          </ul>
+        </div>
+        <details>
+          <summary aria-labelledby="mais-mdm skill-mdm">
+            <span id="mais-mdm">14 more skills</span>
+          </summary>
+          <h4>Professional use</h4>
+          <ul class="skill-tags" lang="en">
+            <li>MDM SaaS</li>
+            <li>Business 360</li>
+            <li>Provisioning Tool</li>
+            <li>Entity Resolution</li>
+            <li>Match &amp; Merge</li>
+            <li>Survivorship</li>
+            <li>Golden Record</li>
+            <li>Data Profiling</li>
+            <li>Data Cleansing</li>
+            <li>Data Standardization</li>
+            <li>Data Validation</li>
+          </ul>
+          <h4>Additional knowledge</h4>
+          <ul class="skill-tags" lang="en">
+            <li>Customer 360</li>
+            <li>Exact &amp; Fuzzy Matching</li>
+            <li>XREF</li>
+          </ul>
+        </details>
+      </article>
+
+      <article class="skill-group">
+        <div class="skill-highlights">
+          <h3 lang="en" id="skill-cloud">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+              <path d="M6 19a5 5 0 1 1 .5-10 7 7 0 0 1 13.6 2.2A4 4 0 0 1 19 19z"/>
+            </svg>
+            Cloud &amp; Big Data
+          </h3>
+          <p>I work on cloud migrations and distributed data processing.</p>
+          <h4>Professional highlights</h4>
+          <ul class="skill-tags" lang="en">
+            <li>AWS</li>
+            <li>Amazon S3</li>
+            <li>Microsoft Azure</li>
+          </ul>
+        </div>
+        <details>
+          <summary aria-labelledby="mais-cloud skill-cloud">
+            <span id="mais-cloud">11 more skills</span>
+          </summary>
+          <h4>Professional use</h4>
+          <ul class="skill-tags" lang="en">
+            <li>AWS EMR</li>
+            <li>Amazon Athena</li>
+            <li>Amazon Redshift</li>
+            <li>Oracle Cloud Infrastructure (OCI)</li>
+            <li>Hadoop</li>
+            <li>Cloudera</li>
+            <li>Hive</li>
+            <li>Impala</li>
+            <li>Kafka</li>
+          </ul>
+          <h4>Additional knowledge</h4>
+          <ul class="skill-tags" lang="en">
+            <li>AWS Glue</li>
+            <li>AWS Step Functions</li>
+          </ul>
+        </details>
+      </article>
+
+      <article class="skill-group">
+        <div class="skill-highlights">
+          <h3 lang="en" id="skill-dataops">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+              <rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="m6.5 9 3 3-3 3M13 15h4.5"/>
+            </svg>
+            DataOps &amp; Automation
+          </h3>
+          <p>I automate routines, investigate failures, and tune data pipeline performance.</p>
+          <h4>Professional highlights</h4>
+          <ul class="skill-tags" lang="en">
+            <li>Linux</li>
+            <li>Unix Shell</li>
+            <li>Troubleshooting</li>
+          </ul>
+        </div>
+        <details>
+          <summary aria-labelledby="mais-dataops skill-dataops">
+            <span id="mais-dataops">9 more skills</span>
+          </summary>
+          <h4>Professional use</h4>
+          <ul class="skill-tags" lang="en">
+            <li>Performance Tuning</li>
+          </ul>
+          <h4>Training and labs</h4>
+          <ul class="skill-tags" lang="en">
+            <li>CI/CD</li>
+            <li>Terraform</li>
+            <li>Apache Airflow</li>
+            <li>dbt</li>
+            <li>Airbyte</li>
+          </ul>
+          <h4>Additional knowledge</h4>
+          <ul class="skill-tags" lang="en">
+            <li>Git</li>
+            <li>GitHub</li>
+            <li>GitLab</li>
+          </ul>
+        </details>
+      </article>
+
+      <article class="skill-group skill-learning">
+        <div class="skill-highlights">
+          <h3 lang="en" id="skill-ia">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+              <path d="M12 5a3 3 0 0 0-6 0 4 4 0 0 0-2.5 6 4 4 0 0 0 1 7A3.8 3.8 0 0 0 12 18V5Zm0 4H9L7 7m5 7H9l-2 2m5-9h3l2-2m-5 7h7m-7 5h3l2 2"/>
+              <circle cx="18" cy="4" r="1.5"/><circle cx="20.5" cy="12" r="1.5"/><circle cx="18" cy="20" r="1.5"/>
+            </svg>
+            AI Engineering
+          </h3>
+          <p>I am studying how to combine language models, information retrieval, and AI agents.</p>
+          <h4 lang="en">Learning &amp; Development</h4>
+          <ul class="skill-tags" lang="en">
+            <li>Generative AI</li>
+            <li>Embeddings</li>
+            <li>AI Agents</li>
+          </ul>
+        </div>
+        <details>
+          <summary aria-labelledby="mais-ia skill-ia">
+            <span id="mais-ia">9 more study topics</span>
+          </summary>
+          <h4>Topics and tools under study</h4>
+          <ul class="skill-tags" lang="en">
+            <li>Large Language Models (LLMs)</li>
+            <li>Prompt Engineering</li>
+            <li>Context Engineering</li>
+            <li>Retrieval-Augmented Generation (RAG)</li>
+            <li>Agentic Coding</li>
+            <li>LangChain</li>
+            <li>LlamaIndex</li>
+            <li>CrewAI</li>
+            <li>n8n</li>
+          </ul>
+        </details>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EXPERIÊNCIA ================= -->
+<section id="experiencia" tabindex="-1" aria-labelledby="experiencia-titulo">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">03 — Career History</span>
+      <h2 id="experiencia-titulo">Professional <span>Experience.</span></h2>
+    </div>
+
+    <ol class="career">
+      <li>
+        <svg class="career-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+          <ellipse cx="12" cy="5" rx="8" ry="3"/>
+          <path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/>
+        </svg>
+        <details class="job">
+          <summary>
+            <span class="job-company">
+              <strong>NTT DATA</strong>
+              <span class="job-schedule" lang="en">Full-time</span>
+            </span>
+            <span class="job-role" lang="en">Technical Expert / Senior Data Engineer</span>
+            <span class="job-tags" lang="en">
+              <span>Databricks</span> <span>PySpark</span> <span>Spark SQL</span> <span>Delta Lake</span>
+            </span>
+          </summary>
+          <ul>
+            <li>Developed ETL and ELT pipelines in Databricks using PySpark, Spark SQL, and Delta Lake.</li>
+            <li>Contributed to the modernization and cloud migration of data platforms.</li>
+            <li>Reconciled source and target data to verify information quality.</li>
+            <li>Worked on master data management (MDM), enterprise integration, and corporate environment support.</li>
+          </ul>
+        </details>
+      </li>
+
+      <li>
+        <svg class="career-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+          <circle cx="9" cy="7.5" r="3.5"/>
+          <path d="M2 20v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1M16 4.25a3.5 3.5 0 0 1 0 6.5M18 14a5.5 5.5 0 0 1 4 5.3v.7"/>
+        </svg>
+        <details class="job">
+          <summary>
+            <span class="job-company">
+              <strong>ORYS</strong>
+              <span class="job-schedule" lang="en">Part-time</span>
+            </span>
+            <span class="job-role" lang="en">Data Engineering Technical Lead</span>
+            <span class="job-tags" lang="en">
+              <span>PowerCenter</span> <span>IDMC</span> <span>Lakehouse</span>
+            </span>
+          </summary>
+          <ul>
+            <li>Provided technical guidance to the Data Engineering team, defined standards, and followed delivery progress.</li>
+            <li>Contributed to ingestion platform modernization and the migration of legacy environments to a <span lang="en">Lakehouse</span>.</li>
+            <li>Worked with Informatica PowerCenter and IDMC for data integration.</li>
+            <li>Optimized processes and supported proofs of concept to evaluate ingestion strategies.</li>
+          </ul>
+        </details>
+      </li>
+
+      <li>
+        <svg class="career-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+          <path d="m12 2 8 3v6c0 5.5-3.5 9-8 11-4.5-2-8-5.5-8-11V5zM8.5 11.5l2.5 2.5 5-5"/>
+        </svg>
+        <details class="job">
+          <summary>
+            <strong>LATiNFORMATICA</strong>
+            <span class="job-role" lang="en">Senior Data Engineer / Informatica Consultant</span>
+            <span class="job-tags" lang="en">
+              <span>Informatica MDM</span> <span>IDQ</span> <span>AWS</span> <span>Kafka</span>
+            </span>
+          </summary>
+          <ul>
+            <li>For Master Data Management and Data Quality projects, I identified and unified records belonging to the same entity using Entity Resolution and Match &amp; Merge.</li>
+            <li>Applied <span lang="en">Survivorship</span> rules to determine which data to retain in the master record (<span lang="en">Golden Record</span>).</li>
+            <li>Integrated data and applications using Informatica PowerCenter, IDMC, CDI, CAI, and REST APIs.</li>
+            <li>Worked on <span lang="en">Big Data</span> projects using AWS, PySpark, and Kafka.</li>
+          </ul>
+        </details>
+      </li>
+
+      <li>
+        <svg class="career-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+          <rect x="2" y="9" width="6" height="6" rx="1.5"/>
+          <rect x="16" y="2" width="6" height="6" rx="1.5"/>
+          <rect x="16" y="16" width="6" height="6" rx="1.5"/>
+          <path d="M8 12h4m4-7h-2a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h2"/>
+        </svg>
+        <details class="job">
+          <summary>
+            <strong>ATRA Informatica</strong>
+            <span class="job-role" lang="en">Data Integration &amp; MDM Consultant</span>
+            <span class="job-tags" lang="en">
+              <span>PowerCenter</span> <span>IDQ</span> <span>Oracle</span> <span>PL/SQL</span>
+            </span>
+          </summary>
+          <ul>
+            <li>Developed ETL processes for <span lang="en">Data Warehouse</span> and <span lang="en">Business Intelligence</span> solutions using Informatica PowerCenter.</li>
+            <li>Used Informatica IDQ and MDM to integrate, standardize, and validate master data.</li>
+            <li>Automated workflows and developed SQL and PL/SQL routines in Oracle.</li>
+          </ul>
+        </details>
+      </li>
+
+      <li class="career-start">
+        <svg class="career-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+          <rect x="3" y="7" width="18" height="14" rx="2"/>
+          <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12a20 20 0 0 0 18 0M12 13v3"/>
+        </svg>
+        <h3>Early career</h3>
+        <dl>
+          <div><dt>everis</dt><dd lang="en">BI &amp; Data Integration Analyst</dd></div>
+          <div><dt>Citel Technologies</dt><dd lang="en">BI &amp; ETL Analyst</dd></div>
+          <div><dt>MD2 Consultoria</dt><dd lang="en">Business Intelligence Trainee</dd></div>
+          <div><dt>Cetip</dt><dd lang="en">IT Infrastructure &amp; Support Intern</dd></div>
+          <div><dt>Ultrak</dt><dd lang="en">IT Infrastructure &amp; Support Intern</dd></div>
+        </dl>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= CERTIFICAÇÕES ================= -->
+<section id="certificacoes" tabindex="-1" aria-labelledby="certificacoes-titulo">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">04 — Certifications</span>
+      <h2 id="certificacoes-titulo">Credentials and learning that <span>keep evolving.</span></h2>
+      <p>Professional certification and documented training in Data Engineering, Informatica, Data Quality, MDM, and DataOps.</p>
+    </div>
+
+    <div class="grid credential-grid">
+      <article class="credential">
+        <div>
+          <span class="credential-tag">Professional certification</span>
+          <h3 lang="en">Scrum Foundation Professional Certificate (SFPC)</h3>
+          <p>CertiProf <span aria-hidden="true">·</span> <time datetime="2020">2020</time></p>
+        </div>
+      </article>
+    </div>
+
+    <h3 class="credential-heading">
+      <span class="credential-tag">Training by specialty</span>
+    </h3>
+    <div class="grid training-grid">
+      <details>
+        <summary>
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+            <rect x="2" y="9" width="6" height="6" rx="1.5"/><rect x="16" y="2" width="6" height="6" rx="1.5"/><rect x="16" y="16" width="6" height="6" rx="1.5"/>
+            <path d="M8 12h4m4-7h-2a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h2"/>
+          </svg>
+          <span>
+            <strong lang="en">Informatica PowerCenter</strong>
+            <span class="training-count">3 training courses</span>
+          </span>
+        </summary>
+        <ul>
+          <li>
+            <span lang="en">PowerCenter Administration</span>
+            <span class="training-meta">Informatica University · <time datetime="2020">2020</time></span>
+          </li>
+          <li>
+            <span lang="en">PowerCenter Developer Level 1</span>
+            <span class="training-meta">Informatica University · <time datetime="2020">2020</time></span>
+          </li>
+          <li>
+            <span lang="en">PowerCenter Developer Level 2</span>
+            <span class="training-meta">Informatica University · <time datetime="2020">2020</time></span>
+          </li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+            <ellipse cx="12" cy="5" rx="8" ry="3"/>
+            <path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/>
+          </svg>
+          <span>
+            <strong lang="en">Master Data Management</strong>
+            <span class="training-count">1 training course</span>
+          </span>
+        </summary>
+        <ul>
+          <li>
+            <span lang="en">MDM Multidomain Edition Configuration</span>
+            <span class="training-meta">Informatica University · <time datetime="2020">2020</time></span>
+          </li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+            <path d="m12 2 8 3v6c0 5.5-3.5 9-8 11-4.5-2-8-5.5-8-11V5zM8.5 11.5l2.5 2.5 5-5"/>
+          </svg>
+          <span>
+            <strong lang="en">Data Quality</strong>
+            <span class="training-count">3 training courses</span>
+          </span>
+        </summary>
+        <ul>
+          <li>
+            <span lang="en">Data Quality Administration</span>
+            <span class="training-meta">Informatica University · <time datetime="2020">2020</time></span>
+          </li>
+          <li>
+            <span lang="en">Data Quality Management for Developers</span>
+            <span class="training-meta">Informatica University · <time datetime="2020">2020</time></span>
+          </li>
+          <li>
+            <span lang="en">Informatica Analyst</span>
+            <span class="training-meta">Informatica University · <time datetime="2020">2020</time></span>
+          </li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+            <path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/>
+          </svg>
+          <span>
+            <strong lang="en">Big Data &amp; Data Governance</strong>
+            <span class="training-count">3 training courses</span>
+          </span>
+        </summary>
+        <ul>
+          <li>
+            <span lang="en">Big Data 10.x — Black Belt Enablement — Cloudera Demo Resource (Module)</span>
+            <span class="training-meta">Informatica LLC · <time datetime="2018">2018</time></span>
+          </li>
+          <li>
+            <span lang="en">Informatica Developer Tool for Big Data Developers</span>
+            <span class="training-meta">Informatica University · <time datetime="2020">2020</time></span>
+          </li>
+          <li>
+            <span lang="en">Enterprise Data Catalog — Configuration and Maintenance</span>
+            <span class="training-meta">Informatica LLC · <time datetime="2021">2021</time></span>
+          </li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+            <rect x="5" y="4" width="14" height="17" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1"/>
+            <path d="M9 11h6m-6 5h4"/>
+          </svg>
+          <span>
+            <strong lang="en">Professional Methodology</strong>
+            <span class="training-count">1 training course</span>
+          </span>
+        </summary>
+        <ul>
+          <li>
+            <span lang="en">Informatica Velocity — Best Practices &amp; Methodology</span>
+            <span class="training-meta">Informatica University · <time datetime="2018">2018</time></span>
+          </li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+            <path d="m1.5 9 10.5-5 10.5 5L12 14zM5.5 11v6c4 3.5 9 3.5 13 0v-6M22.5 9v7"/>
+          </svg>
+          <span>
+            <strong lang="en">Data Engineering &amp; DataOps</strong>
+            <span class="training-count">2 programs</span>
+          </span>
+        </summary>
+        <ul>
+          <li>
+            <span>Data Engineer Program</span>
+            <span class="training-meta">Data Science Academy · <time datetime="2023">2023</time> · 318 h</span>
+          </li>
+          <li>
+            <span>DataOps Engineer Program 4.0</span>
+            <span class="training-meta">Data Science Academy · <time datetime="2025">2025</time> · 436 h</span>
+          </li>
+        </ul>
+        <p class="training-note">The DataOps 4.0 program and FACINT postgraduate specialization share the same workload and overlapping topics. Their hours are counted only once.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FORMAÇÃO ACADÊMICA ================= -->
+<section id="formacao" tabindex="-1" aria-labelledby="formacao-titulo">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">05 — Education</span>
+      <h2 id="formacao-titulo">A strong foundation to <span>grow with data.</span></h2>
+      <p>My education spans Computer Science, Business Intelligence, and DataOps Engineering, reflecting the evolution of my professional work.</p>
+    </div>
+    <div class="grid education-grid">
+      <article class="education-card">
+        <div class="education-icon" aria-hidden="true">
+          <svg focusable="false" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5L2 8Z"/><path d="M6 10v5c3 2.5 9 2.5 12 0v-5M22 8v6"/></svg>
+        </div>
+        <div class="education-content">
+          <span class="education-level">Postgraduate degree</span>
+          <h3 lang="en">Postgraduate Degree in DataOps Engineering</h3>
+          <p class="education-institution">FACINT</p>
+          <p class="education-period"><time datetime="2024-11">Nov 2024</time> – <time datetime="2025-11">Nov 2025</time></p>
+          <p class="education-description">Postgraduate study in data platform engineering and operations, focused on automation, cloud, and DataOps practices.</p>
+          <ul class="education-topics" aria-label="Knowledge developed">
+            <li>Terraform and cloud</li><li>Airflow and orchestration</li><li>Apache Spark</li><li>CI/CD for ML and AI</li>
+          </ul>
+        </div>
+      </article>
+      <article class="education-card">
+        <div class="education-icon" aria-hidden="true">
+          <svg focusable="false" viewBox="0 0 24 24"><path d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6M8 10h.01M16 10h.01"/></svg>
+        </div>
+        <div class="education-content">
+          <span class="education-level">MBA · Postgraduate degree</span>
+          <h3 lang="en">MBA in Business Intelligence</h3>
+          <p class="education-institution">FIAP — Faculdade de Informática e Administração Paulista</p>
+          <p class="education-period"><time datetime="2017-04">Apr 2017</time> – <time datetime="2018-03">Mar 2018</time></p>
+          <p class="education-description">Studies in business intelligence, BI architecture, enterprise data analysis, and management.</p>
+          <ul class="education-topics" aria-label="Knowledge developed">
+            <li>Business Intelligence</li><li>BI architecture</li><li>Data analysis</li><li>Business management</li>
+          </ul>
+        </div>
+      </article>
+      <article class="education-card">
+        <div class="education-icon" aria-hidden="true">
+          <svg focusable="false" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4M7 9l3 3-3 3m5 0h4"/></svg>
+        </div>
+        <div class="education-content">
+          <span class="education-level">Undergraduate degree · Bachelor’s</span>
+          <h3 lang="en">Bachelor's Degree in Computer Science</h3>
+          <p class="education-institution">UNINOVE — Universidade Nove de Julho</p>
+          <p class="education-period"><time datetime="2008-08">Aug 2008</time> – <time datetime="2013-07">Jul 2013</time></p>
+          <p class="education-description">Foundational studies in computing, systems fundamentals, and software development.</p>
+          <ul class="education-topics" aria-label="Knowledge developed">
+            <li>Computer Science</li><li>Systems fundamentals</li><li>Software development</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROJETOS ================= -->
+<section id="projetos" tabindex="-1">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="kicker">06 — Projects</span>
+      <h2>Data Engineering Projects</h2>
+      <p>Public educational projects demonstrating distributed processing, data engineering, and machine learning fundamentals.</p>
+    </div>
+
+    <div class="grid projects-grid">
+      <article class="card project-card rv">
+        <div class="proj">
+          <div class="proj-top">
+            <div class="proj-icon">
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg>
+            </div>
+            <span class="project-category">Educational project · Data Engineering</span>
+          </div>
+          <h3 lang="en">Data Exploration Pipelines and SQL Operations with Spark SQL</h3>
+          <p>A set of practical pipelines for exploring structured data through distributed processing.</p>
+          <p class="project-objective"><strong>Technical objective</strong> Aggregate and prepare data, analyze SQL execution plans, create analytical features, and extract insights from structured datasets.</p>
+          <div class="proj-tags" aria-label="Verified technologies"><span>Apache Spark</span><span>Spark SQL</span><span>SQL</span></div>
+          <a class="proj-link" href="https://github.com/bezerracdd/project-01-data-pipeline-sparksql" target="_blank" rel="noopener">
+            GitHub repository
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="card project-card rv">
+        <div class="proj">
+          <div class="proj-top">
+            <div class="proj-icon">
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 17l5-6 4 4 5-7 4 5"/><path d="M3 21h18"/></svg>
+            </div>
+            <span class="project-category">Educational project · Data Engineering &amp; ML</span>
+          </div>
+          <h3>Distributed ETL Pipeline and Financial Anomaly Detection</h3>
+          <p>An integrated data engineering and machine learning workflow for analyzing financial transactions.</p>
+          <p class="project-objective"><strong>Technical objective</strong> Validate and standardize input data, transform and persist results, and apply anomaly detection models in a Spark pipeline.</p>
+          <div class="proj-tags" aria-label="Verified technologies"><span>Python</span><span>Apache Spark</span><span>Spark SQL</span><span>MLlib</span></div>
+          <a class="proj-link" href="https://github.com/bezerracdd/project-02-financial-anomaly-ml-detection" target="_blank" rel="noopener">
+            GitHub repository
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROFESSIONAL CASE STUDIES ================= -->
+<section id="cases" tabindex="-1" aria-labelledby="cases-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">07 — Professional Case Studies</span>
+      <h2 id="cases-title">Engineering applied to <span>real-world challenges.</span></h2>
+      <p>Professional experience summarized from the resume and reviewed inventory. Client names and internal details are omitted. Outcomes describe documented deliverables; no unverified impact metrics are included.</p>
+    </div>
+    <div class="case-grid">
+      <article class="case-card">
+        <span class="case-category">Cloud Data Engineering · Enterprise Data</span>
+        <h3>Data Platform Modernization and Migration</h3>
+        <p class="case-summary">Contributed to cloud modernization and migration initiatives involving ETL/ELT pipelines, distributed processing, and data reconciliation.</p>
+        <details>
+          <summary><span lang="en">View case study</span></summary>
+          <div class="case-body">
+            <h4>Business Challenge</h4>
+            <p><span lang="en">Modernize data platforms and move workloads between environments while checking consistency between source and target.</span></p>
+            <h4>My Role &amp; Responsibilities</h4>
+            <p><span lang="en">As a Senior Data Engineer at NTT DATA, I developed ETL/ELT pipelines, contributed to migrations, reconciled data, and supported the environments. The initiatives were delivered by a team.</span></p>
+            <h4>Technical Solution</h4>
+            <p><span lang="en">Data pipelines with distributed processing, transformation, and reconciliation-based validation.</span></p>
+            <h4>Architecture &amp; Technologies</h4>
+            <ul><li>Databricks</li><li>PySpark</li><li>Spark SQL</li><li>Delta Lake</li><li>ETL/ELT</li></ul>
+            <h4>Verified Outcomes</h4>
+            <p><span lang="en">Pipeline development and support, migration activities, and data reconciliation. No outcome metrics are available for publication.</span></p>
+          </div>
+        </details>
+      </article>
+
+      <article class="case-card">
+        <span class="case-category">Data Integration · Technical Leadership</span>
+        <h3>Ingestion Modernization and Lakehouse Transition</h3>
+        <p class="case-summary">Technical contributions to ingestion platform evolution, legacy environment transition, and standards for Data Engineering delivery.</p>
+        <details>
+          <summary><span lang="en">View case study</span></summary>
+          <div class="case-body">
+            <h4>Business Challenge</h4>
+            <p><span lang="en">Modernize data ingestion and guide the transition from legacy environments to a Lakehouse architecture.</span></p>
+            <h4>My Role &amp; Responsibilities</h4>
+            <p><span lang="en">As Data Engineering Technical Lead at ORYS, I provided technical guidance, defined standards, followed delivery progress, and supported prioritization, optimization, and proofs of concept. Implementation was collaborative.</span></p>
+            <h4>Technical Solution</h4>
+            <p><span lang="en">Modernization of ingestion platforms and migration to a Lakehouse, evaluating alternatives through proofs of concept.</span></p>
+            <h4>Architecture &amp; Technologies</h4>
+            <ul><li>Informatica PowerCenter</li><li>Informatica IDMC</li><li>Lakehouse</li><li>Cloudera</li><li>OCI</li><li>Databricks</li></ul>
+            <h4>Verified Outcomes</h4>
+            <p><span lang="en">Technical standards, delivery follow-up, and proofs of concept. The reviewed sources provide no metrics or quantified outcomes.</span></p>
+          </div>
+        </details>
+      </article>
+
+      <article class="case-card">
+        <span class="case-category">Master Data Management · Data Quality</span>
+        <h3>Master Data Integration and Quality</h3>
+        <p class="case-summary">Master data integration and management projects involving entity resolution, record consolidation, and data quality practices.</p>
+        <details>
+          <summary><span lang="en">View case study</span></summary>
+          <div class="case-body">
+            <h4>Business Challenge</h4>
+            <p><span lang="en">Integrate and standardize enterprise master data, identify related records, and determine trusted attributes for consolidated records.</span></p>
+            <h4>My Role &amp; Responsibilities</h4>
+            <p><span lang="en">As a data consultant and engineer on MDM and Data Quality projects, I worked on integration, Entity Resolution, Match &amp; Merge, Survivorship, and data quality. Solutions were delivered in team settings.</span></p>
+            <h4>Technical Solution</h4>
+            <p><span lang="en">Use MDM tooling to match entities, consolidate records, and apply survivorship rules alongside integration and data-quality processes.</span></p>
+            <h4>Architecture &amp; Technologies</h4>
+            <ul><li>Informatica MDM</li><li>PowerCenter</li><li>IDMC</li><li>Informatica Data Quality</li><li>Entity Resolution</li><li>Match &amp; Merge</li></ul>
+            <h4>Verified Outcomes</h4>
+            <p><span lang="en">Implementation and support of integration, master-data management, and data-quality processes. No business metrics or outcomes are confirmed for publication.</span></p>
+          </div>
+        </details>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contato" tabindex="-1" aria-labelledby="contact-title">
+  <div class="wrap"><div class="contact-box">
+    <div class="contact-intro">
+      <span class="kicker">08 — Contact</span>
+      <h2 id="contact-title">Let’s talk about data.</h2>
+      <p>I’m interested in international opportunities as a Senior Data Engineer or Technical Lead, and I’m available for remote work and relocation.</p>
+      <div class="contact-interests"><h3 id="contact-interests-title">Areas of interest</h3>
+        <ul class="contact-tags" aria-labelledby="contact-interests-title"><li>Data Engineering</li><li>Data Integration</li><li>MDM &amp; Data Quality</li><li>DataOps</li><li>Technical Leadership</li></ul>
+      </div>
+    </div>
+    <aside class="contact-panel" aria-labelledby="contact-channels-title">
+      <dl class="contact-facts"><div><dt>Location</dt><dd>Florianópolis, Brazil</dd></div><div><dt>Opportunities</dt><dd>International</dd></div><div><dt>Work arrangement</dt><dd>Remote or relocation</dd></div></dl>
+      <h3 id="contact-channels-title" class="contact-channel-title">Professional profiles</h3>
+      <div class="contact-links">
+        <a class="btn btn-primary" href="https://www.linkedin.com/in/diego-bezerra-30801336/" target="_blank" rel="noopener noreferrer">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95C20.5 8.75 21 11 21 14v7h-4v-6.2c0-1.5-.03-3.4-2.1-3.4s-2.4 1.6-2.4 3.3V21H9z"/></svg>
+          LinkedIn
+        </a>
+        <a class="btn btn-ghost" href="https://github.com/bezerracdd" target="_blank" rel="noopener noreferrer">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.55v-2.1c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.06-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.74 1.27 3.4.97.11-.76.41-1.27.75-1.56-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.3-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.82 1.18 1.85 1.18 3.11 0 4.43-2.69 5.4-5.26 5.69.42.36.8 1.08.8 2.18v3.23c0 .3.2.66.8.55A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </aside>
+  </div></div>
+</section>
+
+</main>
 
 <footer>
   <div class="wrap foot-in">
     <span>© <span id="yr">2026</span> Diego Bezerra — Data Engineer</span>
-    <span>Feito com HTML, CSS e JavaScript · hospedado no GitHub Pages</span>
+    <span>Built with HTML, CSS, and JavaScript · hosted on GitHub Pages</span>
   </div>
 </footer>
 
-<a href="#top" class="top-btn" id="topBtn" aria-label="Voltar ao topo">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="17" height="17"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+<a href="#top" class="top-btn" id="topBtn" aria-label="Back to top">
+  <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="17" height="17"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
 </a>
-
-<script>
-(function(){
-  'use strict';
-
-  /* ano */
-  document.getElementById('yr').textContent = new Date().getFullYear();
-
-  /* nav sticky + back-to-top */
-  var nav = document.getElementById('nav');
-  var topBtn = document.getElementById('topBtn');
-  function onScroll(){
-    var y = window.scrollY;
-    nav.classList.toggle('stuck', y > 20);
-    topBtn.classList.toggle('show', y > 600);
-  }
-  window.addEventListener('scroll', onScroll, {passive:true});
-  onScroll();
-
-  /* menu mobile */
-  var burger = document.getElementById('burger');
-  var links  = document.getElementById('navLinks');
-  burger.addEventListener('click', function(){
-    var open = links.classList.toggle('open');
-    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
-  });
-  links.addEventListener('click', function(e){
-    if (e.target.tagName === 'A') {
-      links.classList.remove('open');
-      burger.setAttribute('aria-expanded','false');
-    }
-  });
-
-  /* reveal on scroll */
-  var items = document.querySelectorAll('.rv');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(en, i){
-        if (en.isIntersecting) {
-          en.target.style.transitionDelay = Math.min(i * 70, 280) + 'ms';
-          en.target.classList.add('in');
-          io.unobserve(en.target);
-        }
-      });
-    }, {threshold: .12, rootMargin: '0px 0px -8% 0px'});
-    items.forEach(function(el){ io.observe(el); });
-  } else {
-    items.forEach(function(el){ el.classList.add('in'); });
-  }
-
-  /* nav link ativo por seção */
-  var secs = [].slice.call(document.querySelectorAll('section[id]'));
-  var navA = [].slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));
-  if ('IntersectionObserver' in window) {
-    var spy = new IntersectionObserver(function(entries){
-      entries.forEach(function(en){
-        if (!en.isIntersecting) return;
-        navA.forEach(function(a){
-          a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id);
-        });
-      });
-    }, {rootMargin: '-45% 0px -50% 0px'});
-    secs.forEach(function(s){ spy.observe(s); });
-  }
-
-  /* rotor de cargos */
-  var roles = ['Data Engineer','Data Integration','Data Quality','IDMC / Informatica','MDM Technologies'];
-  var out = document.getElementById('rotorText');
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduced) {
-    out.textContent = roles[0];
-  } else {
-    var r = 0, c = 0, del = false;
-    (function tick(){
-      var word = roles[r];
-      c = del ? c - 1 : c + 1;
-      out.textContent = word.slice(0, c);
-      var wait = del ? 45 : 85;
-      if (!del && c === word.length) { wait = 1700; del = true; }
-      else if (del && c === 0) { del = false; r = (r + 1) % roles.length; wait = 320; }
-      setTimeout(tick, wait);
-    })();
-  }
-})();
-</script>
 </body>
 </html>
