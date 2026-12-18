@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bezerracdd.github.io/sitemap.xml
